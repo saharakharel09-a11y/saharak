@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>STRANGER THINGS | The Upside Down</title>
+
+  <style>
+    /* ---------- GENERAL STYLES ---------- */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: #080808;
+      color: #f5eeee;
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    section {
+      padding: 75px 9%;
+      text-align: center;
+    }
+
+    h1, h2, h3 {
+      font-family: Georgia, "Times New Roman", serif;
+      letter-spacing: 2px;
+    }
+
+    h2 {
+      color: #e32636;
+      font-size: clamp(1.7rem, 4vw, 2.5rem);
+      margin-bottom: 22px;
+    }
+
+    p {
+      color: #d5cccc;
+      max-width: 760px;
+      margin: 15px auto;
+    }
+
+    /* ---------- HEADER / NAVIGATION ---------- */
+    header {
+      background: #050505;
+      border-bottom: 2px solid #9d111e;
+      padding: 18px 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    header h1 {
+      color: #e32636;
+      font-size: 1.7rem;
+      text-shadow: 0 0 12px #9d111e;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: #f5eeee;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: bold;
+      letter-spacing: 1px;
+      transition: color 0.2s ease;
+    }
+
+    nav a:hover {
+      color: #e32636;
+    }
+
+    /* ---------- HOME HERO ---------- */
+    .hero {
+      min-height: 75vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      background:
+        linear-gradient(rgba(0, 0, 0, 0.68), rgba(0, 0, 0, 0.88)),
+        url("https://cdn.hackclub.com/01a27f16-4105-7d31-8cb7-e99ab8e043fe/hawkins1.jpg")
+        center / cover no-repeat;
+      padding: 100px 8%;
+    }
+
+    .hero h2 {
+      color: #ffffff;
+      font-size: clamp(2rem, 6vw, 4rem);
+      text-shadow: 0 0 16px #e32636;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      color: #eeeeee;
+      font-size: 1.1rem;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 25px;
+      border: 1px solid #e32636;
+      border-radius: 4px;
+      background: #a91422;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+
+    .button:hover {
+      background: #e32636;
+      transform: translateY(-3px);
+    }
+
+    /* ---------- HAWKINS SECTION ---------- */
+    .hawkins {
+      background: #101010;
+    }
+
+    .hawkins img {
+      width: min(100%, 850px);
+      max-height: 430px;
+      object-fit: cover;
+      border: 2px solid #8f1722;
+      border-radius: 8px;
+      margin-top: 15px;
+      box-shadow: 0 0 22px rgba(227, 38, 54, 0.2);
+    }
+
+    /* ---------- STORY SECTION ---------- */
+    .story {
+      background: #080808;
+    }
+
+    .story p {
+      font-size: 1.05rem;
+    }
+
+    /* ---------- CHARACTERS SECTION ---------- */
+    .characters {
+      background: #101010;
+    }
+
+    .character-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 24px;
+      margin-top: 35px;
+    }
+
+    .character-card {
+      background: #191919;
+      border: 1px solid #492027;
+      border-radius: 8px;
+      padding: 15px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+      overflow: hidden;
+    }
+
+    .character-card:hover {
+      transform: translateY(-7px);
+      border-color: #e32636;
+    }
+
+    .character-card img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      object-position: top;
+      border-radius: 5px;
+      background: #252020;
+    }
+
+    .character-card h3 {
+      color: #e32636;
+      margin-top: 12px;
+      font-size: 1.2rem;
+    }
+
+    .character-card p {
+      font-size: 0.9rem;
+      margin: 8px auto 3px;
+    }
+
+    /* ---------- THOUGHTS SECTION ---------- */
+    .thoughts {
+      background: #080808;
+      padding-top: 85px;
+      padding-bottom: 85px;
+    }
+
+    .thoughts p {
+      font-style: italic;
+      font-size: 1.05rem;
+    }
+
+    /* ---------- FOOTER ---------- */
+    footer {
+      background: #050505;
+      border-top: 1px solid #68121c;
+      color: #9f9292;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.85rem;
+    }
+
+    /* ---------- SMALL SCREEN ---------- */
+    @media (max-width: 600px) {
+      header {
+        justify-content: center;
+        text-align: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 14px;
+      }
+
+      section {
+        padding: 60px 6%;
+      }
+
+      .hero {
+        min-height: 65vh;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header>
+    <h1>STRANGER THINGS</h1>
+    <nav>
+      <a href="#home">HOME</a>
+      <a href="#story">THE STORY</a>
+      <a href="#characters">CHARACTERS</a>
+      <a href="#thoughts">THOUGHTS</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <h2>WELCOME TO HAWKINS, INDIANA</h2>
+      <p>Friends don't lie. But the truth can be stranger than fiction.</p>
+      <a href="#story" class="button">Explore the unknown</a>
+    </section>
+
+    <section class="hawkins">
+      <h2>THE TOWN OF HAWKINS</h2>
+      <img
+        src="https://cdn.hackclub.com/01a27f16-4105-7d31-8cb7-e99ab8e043fe/hawkins1.jpg"
+        alt="A view of Hawkins, Indiana">
+      <p>
+        A quiet little town hiding extraordinary secrets. Beneath its ordinary
+        streets lies a world full of mysteries, experiments, and unimaginable dangers.
+      </p>
+    </section>
+
+    <section id="story" class="story">
+      <h2>THE STORY</h2>
+      <p>
+        Stranger Things is a science-fiction mystery series set in the fictional
+        town of Hawkins, Indiana. When a young boy mysteriously disappears, his
+        friends begin an adventure that reveals secret experiments, supernatural
+        forces, and a terrifying alternate dimension known as the Upside Down.
+      </p>
+    </section>
+
+    <section id="characters" class="characters">
+      <h2>MEET THE CHARACTERS</h2>
+
+      <div class="character-container">
+        <div class="character-card">
+          <img src="https://cdn.hackclub.com/01a27f18-3a3b-78d1-a9fb-460a6be0ed21/Eleven_(Stranger_Things_5).png" alt="Eleven">
+          <h3>ELEVEN</h3>
+          <p>A brave girl with mysterious powers and a complicated past.</p>
+        </div>
+
+        <div class="character-card">
+          <img src="https://cdn.hackclub.com/01a27f18-1fcc-7b7d-8b11-20eea78192ff/Dustin_Season_4.webp" alt="Dustin">
+          <h3>DUSTIN</h3>
+          <p>Funny, clever, and very loyal to his friends.</p>
+        </div>
+
+        <div class="character-card">
+          <img src="https://cdn.hackclub.com/01a27f1d-83a7-7340-aa60-4bad6aca254b/Max_Season_5.webp" alt="Max">
+          <h3>MAX</h3>
+          <p>Independent, fearless, and stronger than she knows.</p>
+        </div>
+
+        <div class="character-card">
+          <img src="https://cdn.hackclub.com/01a27f1a-12e2-78e5-9089-f3e084d242de/Mike_Wheeler.png" alt="Mike">
+          <h3>MIKE</h3>
+          <p>Loyal, courageous, and the heart of the group.</p>
+        </div>
+
+        <div class="character-card">
+          <img src="https://cdn.hackclub.com/01a27f1a-9c28-7b56-8b39-732b85fcf0eb/Will_Byers_ST5.png" alt="Will">
+          <h3>WILL</h3>
+          <p>A sweet, sensitive, and artistic kid whose disappearance starts the story.</p>
+        </div>
+
+        <div class="character-card">
+          <img src="https://cdn.hackclub.com/01a27f1c-3e3d-7cfc-8a99-9702d19eb29d/Lucas_S2.webp" alt="Lucas">
+          <h3>LUCAS</h3>
+          <p>Pragmatic, skeptical, and a grounded voice of reason in the group.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="thoughts" class="thoughts">
+      <h2>WHY I LOVE STRANGER THINGS</h2>
+      <p>
+        What makes Stranger Things special is not just the mysteries and
+        supernatural events, but also the love and unbreakable friendship among
+        the characters. It reminds us that even in our darkest moments, having
+        true friends can help us overcome the challenges life brings.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made with curiosity for the world of Hawkins.</p>
+  </footer>
+</body>
+</html>
